@@ -1,11 +1,10 @@
 import requests
-from utils.config import API_TOKEN
 
 
 class BaseApi:
     BASE_URL = "http://185.240.103.201:8000"
 
-    def __init__(self, token=API_TOKEN):
+    def __init__(self, token=None):
         self.session = requests.Session()
         if token:
             self.session.headers.update({"Authorization": f"Bearer {token}"})

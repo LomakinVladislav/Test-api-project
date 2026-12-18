@@ -1,0 +1,15 @@
+from api.base_api import BaseApi
+
+
+class AuthApi(BaseApi):
+    ENDPOINT = "/api"
+
+    def register(self, email, password, username):
+        return self.post(
+            f"{self.ENDPOINT}/register",
+            json={"email": email, "password": password, "username": username},
+        )
+
+    def login(self, email, password):
+        return self.post(f"{self.ENDPOINT}/login",
+                         json={"email": email, "password": password})
