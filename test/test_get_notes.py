@@ -1,6 +1,3 @@
-import json
-
-
 def test_get_notes(notes_client, setup_teardown_note):
     note_id = setup_teardown_note
 
@@ -9,7 +6,7 @@ def test_get_notes(notes_client, setup_teardown_note):
         f"Expected 200, got {response.status_code}. Body: {response.text}"
     )
 
-    notes = json.loads(response.text)
+    notes = response.json()
 
     note = next((n for n in notes if n["id"] == note_id), None)
     assert note, f"Expected note with id={note_id}, got None"
@@ -24,7 +21,7 @@ def test_get_notes_without_token(notes_client_without_token):
         f"Expected 401, got {response.status_code}. Body: {response.text}"
     )
 
-    message = json.loads(response.text)["message"]
+    message = response.json()["message"]
     assert message == "Token is missing!", (
         f"Expected 'Token is missing!', got '{message}'"
     )
@@ -36,7 +33,7 @@ def test_get_notes_with_invalid_token(notes_client_with_invalid_token):
         f"Expected 403, got {response.status_code}. Body: {response.text}"
     )
 
-    message = json.loads(response.text)["message"]
+    message = response.json()["message"]
     assert message == "Token is invalid or expired!", (
         f"Expected 'Token is invalid or expired!', got '{message}'"
     )

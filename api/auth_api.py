@@ -1,5 +1,3 @@
-import json
-
 from api.base_api import BaseApi
 
 
@@ -22,4 +20,4 @@ class AuthApi(BaseApi):
             f"Expected 200, got {response.status_code}. "
             f"Body: {response.text}"
         )
-        return json.loads(response.text)["token"]
+        return response.json()["token"]
