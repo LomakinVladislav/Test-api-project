@@ -4,10 +4,8 @@ import requests
 class BaseApi:
     BASE_URL = "http://185.240.103.201:8000"
 
-    def __init__(self, token=None):
+    def __init__(self):
         self.session = requests.Session()
-        if token:
-            self.session.headers.update({"Authorization": f"Bearer {token}"})
 
     def get(self, endpoint, **kwargs):
         return self.session.get(f"{self.BASE_URL}{endpoint}", **kwargs)
