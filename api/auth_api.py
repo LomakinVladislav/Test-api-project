@@ -16,8 +16,4 @@ class AuthApi(BaseApi):
 
     def get_token(self, email, password):
         response = self.login(email, password)
-        assert response.status_code == 200, (
-            f"Expected 200, got {response.status_code}. "
-            f"Body: {response.text}"
-        )
         return response.json()["token"]

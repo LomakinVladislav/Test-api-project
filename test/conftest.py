@@ -13,8 +13,13 @@ from utils.helpers import get_note_id_by_title
 
 
 @pytest.fixture(scope="session")
-def auth_token():
-    return AuthApi().get_token(USER1_EMAIL, USER1_PASSWORD)
+def auth_api():
+    return AuthApi()
+
+
+@pytest.fixture(scope="session")
+def auth_token(auth_api):
+    return auth_api.get_token(USER1_EMAIL, USER1_PASSWORD)
 
 
 @pytest.fixture
@@ -60,8 +65,8 @@ def notes_client_with_invalid_token():
 
 
 @pytest.fixture(scope="session")
-def auth_token_other():
-    return AuthApi().get_token(USER2_EMAIL, USER2_PASSWORD)
+def auth_token_other(auth_api):
+    return auth_api.get_token(USER2_EMAIL, USER2_PASSWORD)
 
 
 @pytest.fixture
